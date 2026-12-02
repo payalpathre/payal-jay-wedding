@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <!-- WhatsApp Wedding Image Preview -->
 <meta property="og:type" content="website">
-<meta property="og:url"
-content="https://payalpathre.github.io/payal-jay-wedding/">
-<meta property="og:image"
-content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=4">
-<meta property="og:image:secure_url"
-content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=4">
+<meta property="og:url" content="https://payalpathre.github.io/payal-jay-wedding/">
+
+<meta property="og:image" content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=5">
+<meta property="og:image:secure_url" content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="theme-color" content="#24113F">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -96,7 +99,7 @@ h2.title{
   transition:transform 1.1s cubic-bezier(.77,0,.18,1),opacity 1.1s;
 }
 #reveal.open{transform:translateY(-100%);opacity:0;pointer-events:none}
-```css
+
 /* ---------- Wedding Logo on Opening Reveal ---------- */
 
 #reveal {
@@ -589,7 +592,6 @@ footer p{opacity:.75;font-size:.9rem}
     <h2 class="title">Wedding Celebrations</h2>
     <div class="divider">&#10086;</div>
     <div class="event-grid" id="event-grid"></div>
-  </div>
 </section>
 
 </div>
@@ -807,14 +809,6 @@ $("#hero-place").textContent = C.locationShort;
 if (C.heroImage) {
   $("#home").style.setProperty("--hero-img", `url("${C.heroImage}")`);
 }
-
-$("#reveal-date").style.display = "none";
-$("#nav-logo").textContent = monogram;
-$("#hero-pre").textContent = C.heroPre;
-$("#hero-names").innerHTML = `${esc(C.couple.groom.short)}<span class="amp">&amp;</span>${esc(C.couple.bride.short)}`;
-$("#hero-date").textContent = "";
-$("#hero-place").textContent = C.locationShort;
-if (C.heroImage) $("#home").style.setProperty("--hero-img", `url("${C.heroImage}")`);
 
 /* Nav */
 $("#nav-links").innerHTML = C.nav.map(n => `<li><a class="link" href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("");
