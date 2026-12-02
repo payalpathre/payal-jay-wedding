@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payal &amp; Jay | Wedding Invitation</title>
-<meta name="description" content="You are invited to celebrate the wedding of Payal and Jay.">
+<!-- WhatsApp Wedding Image Preview -->
+<meta property="og:type" content="website">
+<meta property="og:url"
+content="https://payalpathre.github.io/payal-jay-wedding/">
+<meta property="og:image"
+content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=4">
+<meta property="og:image:secure_url"
+content="https://payalpathre.github.io/payal-jay-wedding/images/wedding-preview.jpg?v=4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#24113F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -636,7 +645,7 @@ footer p{opacity:.75;font-size:.9rem}
 
       <div><label for="f-msg">Message for the couple</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
       <button type="submit" class="btn" style="justify-self:center">Send RSVP</button>
-      <p class="center" id="rsvp-deadline" style="font-size:.90rem;opacity:.75"></p>
+      <p class="center" id="rsvp-deadline" style="font-size:.98rem;opacity:.85"></p>
     </form>
 
     <div id="rsvp-ok">
@@ -683,7 +692,7 @@ const CONFIG = {
 },
 
   /* ---- Date (ISO format, include timezone). PLACEHOLDER date. ---- */
-  weddingDate: "2027-01-27T11:00:00+05:30",
+  weddingDate: "2027-01-27T10:27:00+05:30",
   dateDisplay: "27 January 2027",          // text shown on the page
   locationShort: "cordially invite you to",             // PLACEHOLDER
 
@@ -717,15 +726,15 @@ nav: [
     invitation: "With the blessings of our elders, we joyfully invite you to share in the celebration of our marriage. Your presence will make our day complete."
   },
 
-  /* ---- Event itinerary ---- */
+  /* ---- Event itinerary (add / remove / reorder freely) ---- */
   events: [
-    { id: "engagement", icon: "\u{1F48D}", title: "Ishq Wala Sakharpuda",     date: "26 January 2027", time: "10:00 AM",
+    { id: "engagement", icon: "\u{1F48D}", title: "Ishq Wala Sakharpuda",     date: "26 January 2027", time: "12:30 PM",
       dress: "Festive attire", description: "A joyful celebration marking the beginning of the wedding festivities.", mapUrl: "", image: "images/engagement-artwork.png" },
-    { id: "haldi",      icon: "\u{1F33C}", title: "Phoolon Wali Haldi",   date: "26 January 2027", time: "4:00 PM",
+    { id: "haldi",      icon: "\u{1F33C}", title: "Phoolon Wali Haldi",   date: "26 January 2027", time: "6:00 PM",
       dress: "Yellow & traditional", description: "A joyful celebration with turmeric, blessings, music and laughter.", mapUrl: "", image: "images/haldi-artwork.png" },
-    { id: "wedding",   icon: "\u{1F48D}", title: "Shubhmangal Saavdhaan",   date: "27 January 2027", time: "09:00 AM",
+    { id: "wedding",   icon: "\u{1F48D}", title: "Shubhmangal Saavdhaan",   date: "27 January 2027", time: "10:27 AM",
       dress: "Traditional", description: "The sacred ceremony followed by lunch.", mapUrl: "", image: "images/wedding-artwork.png" },
-    { id: "reception", icon: "\u2728",    title: "Reception", date: "27 January 2027", time: "2:00 PM",
+    { id: "reception", icon: "\u2728",    title: "Reception", date: "27 January 2027", time: "4:00 PM",
       dress: "Formal / cocktail", description: "Dinner, dance and blessings for the newlyweds.", mapUrl: "", image: "images/reception-artwork-transparent.png" }
   ],
 
@@ -750,7 +759,7 @@ nav: [
     whatsappNumber: "",
     email: "",
     endpoint: "https://script.google.com/macros/s/AKfycbyoVJsIreFTpbSc1KvZTV_duP_YncfuuEw7AYGApHIolaaJwzXY8R0_oOSF1LpayU26Hg/exec",
-    deadline: "Kindly respond by 15 January 2027",
+    deadline: "We request you to kindly confirm your attendance by 15th January 2027 to help us make the necessary accommodation arrangements.",
     maxGuests: 6,
     thanksYes: "We can\u2019t wait to celebrate with you!",
     thanksNo: "We\u2019re sorry you can\u2019t make it. You will be in our hearts."
