@@ -794,6 +794,30 @@ footer p{opacity:.75;font-size:.9rem}
           <div id="event-checks" class="choice"></div>
         </div>
       </div>
+      
+      
+<div>
+  <label>Haldi Dinner Preference (26 January) *</label>
+
+  <div class="choice">
+    <label>
+      <input type="radio"
+             name="haldiDinnerPreference"
+             value="Veg">
+      <span>🟢 Vegetarian (Veg)</span>
+    </label>
+
+    <label>
+      <input type="radio"
+             name="haldiDinnerPreference"
+             value="Non-Veg">
+      <span>🔴 Non-Vegetarian (Non-Veg)</span>
+    </label>
+  </div>
+
+  <div class="err" data-for="haldiDinnerPreference"></div>
+</div>
+
 
       <div><label for="f-msg">Message for the couple</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
       <button type="submit" class="btn" style="justify-self:center">Send RSVP</button>
@@ -1162,14 +1186,19 @@ const setErr = (k, msg) => { const el = $(`.err[data-for="${k}"]`); if (el) el.t
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const fd = new FormData(form);
-  const data = {
+  
+const data = {
     name: (fd.get("name") || "").trim(),
     attending: fd.get("attending"),
     guests: fd.get("attending") === "yes" ? +fd.get("guests") : 0,
     events: fd.get("attending") === "yes" ? fd.getAll("events") : [],
+    haldiDinnerPreference: fd.get("attending") === "yes"
+        ? fd.get("haldiDinnerPreference")
+        : "",
     message: (fd.get("message") || "").trim(),
     submittedAt: new Date().toISOString()
-  };
+};
+
   let ok = true;
 
 setErr("name");
@@ -1180,8 +1209,10 @@ if (!data.name) {
   ok = false;
 }
 
-if (!data.attending) {
-  setErr("attending", "Please choose one.");
+setErr("haldiDinnerPreference");
+
+if (data.attending === "yes" && !data.haldiDinnerPreference) {
+  setErr("haldiDinnerPreference", "Please select Veg or Non-Veg.");
   ok = false;
 }
 
