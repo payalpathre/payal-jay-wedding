@@ -518,6 +518,85 @@ footer p{opacity:.75;font-size:.9rem}
   display: block;
 }
 
+
+/* ---------- Food Itinerary: Pangat & Prem ---------- */
+#food-itinerary {
+  background: linear-gradient(180deg, var(--royal), var(--plum));
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.food-day {
+  border: 1px solid rgba(214,181,109,.45);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  background: linear-gradient(
+    160deg,
+    rgba(75,35,122,.45),
+    rgba(23,12,39,.7)
+  );
+}
+
+.food-day h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.food-date {
+  text-align: center;
+  color: var(--lavender);
+  margin-bottom: 24px;
+  letter-spacing: .12em;
+  font-size: .85rem;
+}
+
+.food-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(214,181,109,.2);
+}
+
+.food-item:last-child {
+  border-bottom: none;
+}
+
+.food-item span:first-child {
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.food-item span:last-child {
+  color: var(--gold);
+  font-size: .85rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media(max-width:640px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .food-day {
+    padding: 25px 20px;
+  }
+}
+
+
 </style>
 </head>
 
@@ -595,6 +674,77 @@ footer p{opacity:.75;font-size:.9rem}
 </section>
 
 </div>
+
+
+<section id="food-itinerary">
+  <div class="wrap fade">
+
+    <p class="eyebrow">A Celebration of Togetherness</p>
+    <h2 class="title">Pangat &amp; Prem</h2>
+    <div class="divider">&#10086;</div>
+
+    <p class="center" style="color:var(--lavender); margin-bottom:35px;">
+      The Wedding Feast
+    </p>
+
+    <div class="food-grid">
+
+      <!-- DAY 1 -->
+      <div class="food-day">
+        <h3>Engagement &amp; Haldi</h3>
+        <p class="food-date">26 January 2027</p>
+
+        <div class="food-item">
+          <span>Breakfast</span>
+          <span>8:00 – 10:30 AM</span>
+        </div>
+
+        <div class="food-item">
+          <span>Lunch</span>
+          <span>12:30 – 2:30 PM</span>
+        </div>
+
+        <div class="food-item">
+          <span>High Tea</span>
+          <span>5:00 – 6:00 PM</span>
+        </div>
+
+        <div class="food-item">
+          <span>Dinner</span>
+          <span>8:00 – 10:00 PM</span>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="food-day">
+        <h3>Wedding &amp; Reception</h3>
+        <p class="food-date">27 January 2027</p>
+
+        <div class="food-item">
+          <span>Breakfast</span>
+          <span>8:00 – 10:00 AM</span>
+        </div>
+
+        <div class="food-item">
+          <span>Lunch</span>
+          <span>12:30 – 2:30 PM</span>
+        </div>
+
+        <div class="food-item">
+          <span>High Tea</span>
+          <span>4:00 – 5:00 PM</span>
+        </div>
+
+        <div class="food-item">
+          <span>Dinner</span>
+          <span>8:00 – 10:00 PM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
 <section id="venue">
   <div class="wrap fade">
