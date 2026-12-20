@@ -784,16 +784,37 @@ footer p{opacity:.75;font-size:.9rem}
       </div>
 
       <div id="yes-only" class="hidden" style="display:grid;gap:18px">
-        <div class="row">
-          <div><label for="f-guests">Number of guests</label>
-            <select id="f-guests" name="guests"></select></div>
-          
-        </div>
-        <div>
-          <label>Events you will attend</label>
-          <div id="event-checks" class="choice"></div>
-        </div>
-      </div>
+
+  <div class="row">
+    <div>
+      <label for="f-guests">Number of guests</label>
+      <select id="f-guests" name="guests"></select>
+    </div>
+  </div>
+
+  <div>
+    <label>Events you will attend</label>
+    <div id="event-checks" class="choice"></div>
+  </div>
+
+  <!-- Haldi Dinner Preference -->
+  <div>
+    <label>Haldi Dinner Preference (26 January) *</label>
+    <div class="choice">
+      <label>
+        <input type="radio" name="haldiDinnerPreference" value="Veg">
+        <span>🟢 Vegetarian (Veg)</span>
+      </label>
+
+      <label>
+        <input type="radio" name="haldiDinnerPreference" value="Non-Veg">
+        <span>🔴 Non-Vegetarian (Non-Veg)</span>
+      </label>
+    </div>
+    <div class="err" data-for="haldiDinnerPreference"></div>
+  </div>
+
+</div>
       
       
 <div>
@@ -1187,15 +1208,26 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const fd = new FormData(form);
   
+const haldiDinnerPreference =
+    fd.get("attending") === "yes"
+        ? fd.get("haldiDinnerPreference")
+        : "";
+
+const personalMessage = (fd.get("message") || "").trim();
+
 const data = {
     name: (fd.get("name") || "").trim(),
     attending: fd.get("attending"),
     guests: fd.get("attending") === "yes" ? +fd.get("guests") : 0,
     events: fd.get("attending") === "yes" ? fd.getAll("events") : [],
-    haldiDinnerPreference: fd.get("attending") === "yes"
-        ? fd.get("haldiDinnerPreference")
-        : "",
-    message: (fd.get("message") || "").trim(),
+
+    message: [
+        haldiDinnerPreference
+            ? "Haldi Dinner Preference (26 January): " + haldiDinnerPreference
+            : "",
+        personalMessage
+    ].filter(Boolean).join("\n\n"),
+
     submittedAt: new Date().toISOString()
 };
 
@@ -1211,9 +1243,9 @@ if (!data.name) {
 
 setErr("haldiDinnerPreference");
 
-if (data.attending === "yes" && !data.haldiDinnerPreference) {
-  setErr("haldiDinnerPreference", "Please select Veg or Non-Veg.");
-  ok = false;
+if (data.attending === "yes" && !haldiDinnerPreference) {
+    setErr("haldiDinnerPreference", "Please select Veg or Non-Veg.");
+    ok = false;
 }
 
 if (!ok) return;
